@@ -57,13 +57,17 @@ class AiRoutingTest extends Base
 
     public function testEveryFeatureIsAttributedWithNoProject(): void
     {
-        // AiConnector 1.7+: withAttribution() records each call's attribution and returns itself.
+        // AiConnector 1.7+: like the real one, withAttribution() returns a CLONE carrying the
+        // attribution; structured() records the attribution it runs with into $seen, shared by
+        // every clone. A discarded clone shows up as null.
         $this->registry = new class {
-            public array $attributions = [];
-            public array $used = [];
+            public \ArrayObject $seen;
+            public \ArrayObject $used;
+            private ?array $attribution = null;
+            public function __construct() { $this->seen = new \ArrayObject(); $this->used = new \ArrayObject(); }
             public function resolve(string $feature, ?int $projectId = null, ?string $pick = null): string { return 'routed'; }
-            public function withAttribution(array $a): static { $this->attributions[] = $a; return $this; }
-            public function structured(array $m, string $s, ?string $p = null): array { $this->used[] = $p; return []; }
+            public function withAttribution(array $a): static { $c = clone $this; $c->attribution = $a; return $c; }
+            public function structured(array $m, string $s, ?string $p = null): array { $this->seen[] = $this->attribution; $this->used[] = $p; return []; }
         };
         $model = $this->model();
         $model->proposeAreas(['dimensions' => []], 'a');
@@ -73,10 +77,10 @@ class AiRoutingTest extends Base
             ['feature' => 'kensho.propose', 'project_id' => null],
             ['feature' => 'kensho.clarify', 'project_id' => null],
             ['feature' => 'kensho.reflect', 'project_id' => null],
-        ], $this->registry->attributions);
-        $this->assertSame(['routed', 'routed', 'routed'], $this->registry->used, 'structured() ran on the attributed registry');
+        ], $this->registry->seen->getArrayCopy(), 'structured() ran on the attributed clone');
+        $this->assertSame(['routed', 'routed', 'routed'], $this->registry->used->getArrayCopy());
         $features = $this->container['db']->table(\Kanboard\Plugin\AiConnector\Model\AiQuota::TABLE)->findAllByColumn('feature');
-        $this->assertEqualsCanonicalizing(array_column($this->registry->attributions, 'feature'), array_values(array_unique($features)), 'the same feature ids the quota saw');
+        $this->assertEqualsCanonicalizing(array_column($this->registry->seen->getArrayCopy(), 'feature'), array_values(array_unique($features)), 'the same feature ids the quota saw');
     }
 
     public function testARegistryWithoutAttributionStillCallsStructured(): void
