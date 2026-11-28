@@ -55,6 +55,41 @@ class AiRoutingTest extends Base
         $this->assertSame([['kensho.propose', null, 'a'], ['kensho.reflect', null, 'b']], $this->registry->resolved);
     }
 
+    public function testEveryFeatureIsAttributedWithNoProject(): void
+    {
+        // AiConnector 1.7+: withAttribution() records each call's attribution and returns itself.
+        $this->registry = new class {
+            public array $attributions = [];
+            public array $used = [];
+            public function resolve(string $feature, ?int $projectId = null, ?string $pick = null): string { return 'routed'; }
+            public function withAttribution(array $a): static { $this->attributions[] = $a; return $this; }
+            public function structured(array $m, string $s, ?string $p = null): array { $this->used[] = $p; return []; }
+        };
+        $model = $this->model();
+        $model->proposeAreas(['dimensions' => []], 'a');
+        $model->clarifyGoals('Health', 'move more', 'b');
+        $model->reflect([], [], 'c');
+        $this->assertSame([
+            ['feature' => 'kensho.propose', 'project_id' => null],
+            ['feature' => 'kensho.clarify', 'project_id' => null],
+            ['feature' => 'kensho.reflect', 'project_id' => null],
+        ], $this->registry->attributions);
+        $this->assertSame(['routed', 'routed', 'routed'], $this->registry->used, 'structured() ran on the attributed registry');
+        $features = $this->container['db']->table(\Kanboard\Plugin\AiConnector\Model\AiQuota::TABLE)->findAllByColumn('feature');
+        $this->assertEqualsCanonicalizing(array_column($this->registry->attributions, 'feature'), array_values(array_unique($features)), 'the same feature ids the quota saw');
+    }
+
+    public function testARegistryWithoutAttributionStillCallsStructured(): void
+    {
+        // AiConnector 1.4–1.6: the setUp stub has no withAttribution(); structured() is called as before.
+        $this->assertFalse(method_exists($this->registry, 'withAttribution'));
+        $model = $this->model();
+        $model->proposeAreas(['dimensions' => []], 'a');
+        $model->clarifyGoals('Health', 'move more', 'b');
+        $model->reflect([], [], 'c');
+        $this->assertSame(['routed', 'routed', 'routed'], $this->registry->used);
+    }
+
     public function testNothingReadyMeansNoCallAndNoQuotaSpend(): void
     {
         $this->registry->answer = '';

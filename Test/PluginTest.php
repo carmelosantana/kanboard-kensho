@@ -75,7 +75,9 @@ class PluginTest extends Base
         $this->assertContains('AiConnector', $plugins);
         $this->assertContains('ShadcnTheme', $plugins);
         $floors = array_column($json['recommends'], 'min_version', 'plugin');
-        $this->assertSame('1.4.0', $floors['AiConnector']); // model routing: ProviderRegistry::resolve()
+        $this->assertSame('1.7.0', $floors['AiConnector']); // usage attribution for Purser (routing needs 1.4.0)
+        $reasons = array_column($json['recommends'], 'reason', 'plugin');
+        $this->assertStringEndsWith('and attributes its AI spend for Purser', $reasons['AiConnector']);
     }
 
     /**

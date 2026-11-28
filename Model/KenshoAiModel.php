@@ -214,7 +214,13 @@ class KenshoAiModel extends Base
         }
 
         try {
-            $out = $this->getRegistry()->structured($messages, $schema, $profileId);
+            $registry = $this->getRegistry();
+            // AiConnector 1.7.0+ attributes the spend for Purser (personal scope: no project);
+            // older versions are called as before.
+            if (method_exists($registry, 'withAttribution')) {
+                $registry = $registry->withAttribution(['feature' => $feature, 'project_id' => null]);
+            }
+            $out = $registry->structured($messages, $schema, $profileId);
             return is_array($out) ? $out : [];
         } catch (\Throwable $e) {
             error_log('[Kensho] Provider error: ' . get_class($e) . ' code ' . $e->getCode());
