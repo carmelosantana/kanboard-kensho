@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The AI features (propose areas, clarify goals, reflect) are attributed for Purser, each under its own feature and with no project (Kensho is personal). The AiConnector recommendation asks for 1.7.0; AI Connector 1.4–1.6 still works, without Purser attribution.
+
 ## 1.1.0 — 2026-11-27
 
 - The AI features (propose areas, clarify goals, reflect) now use AI Connector's model routing: each is registered as its own feature, so an admin can assign a model per feature and the provider picker offers only the profiles routing allows. The AI features need AI Connector 1.4.0 or later; with an older one Kensho stays in manual mode. The AiConnector recommendation asks for 1.4.0.
