@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## 1.3.0 — 2026-11-30
 
 - Kensho uses Harbor theme tokens with CSS fallbacks and recommends Harbor 2.3.0.
 - Kensho loads its static stylesheet and script only on Kensho pages.
