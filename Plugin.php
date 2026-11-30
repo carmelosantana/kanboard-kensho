@@ -36,17 +36,14 @@ class Plugin extends Base
         // ── Entry-point link in the header user dropdown ──
         $this->template->hook->attach('template:header:dropdown', 'Kensho:header_dropdown');
 
-        // ── Assets: static files, served by the web server, never by the router ──
-        //
-        // These must NOT be routed through a controller. `template:layout:css`
-        // and `template:layout:js` render on every page, including /login, so an
-        // anonymous browser fetches them while logged out. A routed asset is an
-        // ordinary authenticated request, and AuthenticationMiddleware stores the
-        // URI of any such request in session `redirectAfterLogin` — which the
-        // login then replays, landing the user on the raw asset file instead of
-        // the dashboard. Static paths bypass the PHP router entirely.
-        $this->hook->on('template:layout:css', ['template' => 'plugins/Kensho/Assets/css/kensho.css']);
-        $this->hook->on('template:layout:js', ['template' => 'plugins/Kensho/Assets/js/kensho.js']);
+        // Static asset paths bypass authentication, so a fetch after session expiry
+        // cannot overwrite the user's redirectAfterLogin destination.
+        $this->on('app.bootstrap', function (): void {
+            if ($this->router->getController() === 'KenshoController' && $this->router->getPlugin() === 'Kensho') {
+                $this->hook->on('template:layout:css', ['template' => 'plugins/Kensho/Assets/css/kensho.css']);
+                $this->hook->on('template:layout:js', ['template' => 'plugins/Kensho/Assets/js/kensho.js']);
+            }
+        });
     }
 
     public function onStartup()

@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased]
+
+- Kensho uses Harbor theme tokens with CSS fallbacks and recommends Harbor 2.3.0.
+- Kensho loads its static stylesheet and script only on Kensho pages.
+
 ## 1.2.0 — 2026-11-30
 
 - The AI features (propose areas, clarify goals, reflect) are attributed for Purser, each under its own feature and with no project (Kensho is personal). The AiConnector recommendation asks for 1.7.0; AI Connector 1.4–1.6 still works, without Purser attribution.

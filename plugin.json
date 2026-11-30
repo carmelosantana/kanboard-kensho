@@ -9,6 +9,6 @@
     "php_version": ">=8.4",
     "recommends": [
         { "plugin": "AiConnector", "min_version": "1.7.0", "reason": "AI-assisted area proposal, goal clarification, and reflective narrative (Kensho works fully manually without it), and attributes its AI spend for Purser" },
-        { "plugin": "ShadcnTheme", "min_version": "1.1.0", "reason": "themed styling via the kbx-* primitives" }
+        { "plugin": "Harbor", "min_version": "2.3.0", "reason": "shared theme tokens and UI primitives" }
     ]
 }

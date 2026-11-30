@@ -2,8 +2,10 @@
 
 require_once 'tests/units/Base.php';
 
+use Kanboard\Core\Http\Request;
 use Kanboard\Plugin\Kensho\Plugin;
 use KanboardTests\units\Base;
+use Symfony\Contracts\EventDispatcher\Event;
 
 class PluginTest extends Base
 {
@@ -73,8 +75,10 @@ class PluginTest extends Base
         $this->assertIsArray($json['recommends']);
         $plugins = array_column($json['recommends'], 'plugin');
         $this->assertContains('AiConnector', $plugins);
-        $this->assertContains('ShadcnTheme', $plugins);
+        $this->assertContains('Harbor', $plugins);
+        $this->assertNotContains('ShadcnTheme', $plugins);
         $floors = array_column($json['recommends'], 'min_version', 'plugin');
+        $this->assertSame('2.3.0', $floors['Harbor']);
         $this->assertSame('1.7.0', $floors['AiConnector']); // usage attribution for Purser (routing needs 1.4.0)
         $reasons = array_column($json['recommends'], 'reason', 'plugin');
         $this->assertStringEndsWith('and attributes its AI spend for Purser', $reasons['AiConnector']);
@@ -101,9 +105,14 @@ class PluginTest extends Base
     public function testAssetsAreStaticFilesAndNeverAuthenticatedRoutes()
     {
         $this->container['route']->enable();
+        $this->container['request'] = new Request($this->container, ['REQUEST_METHOD' => 'GET'], [
+            'controller' => 'KenshoController', 'action' => 'show', 'plugin' => 'Kensho',
+        ], [], [], []);
 
         $plugin = new Plugin($this->container);
         $plugin->initialize();
+        $this->container['router']->dispatch();
+        $this->container['dispatcher']->dispatch(new Event(), 'app.bootstrap');
 
         $hook = $this->container['hook'];
 
