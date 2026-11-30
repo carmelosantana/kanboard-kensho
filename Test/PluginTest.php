@@ -13,7 +13,7 @@ class PluginTest extends Base
     {
         $plugin = new Plugin($this->container);
         $this->assertEquals('Kensho', $plugin->getPluginName());
-        $this->assertEquals('1.2.0', $plugin->getPluginVersion());
+        $this->assertEquals('1.3.0', $plugin->getPluginVersion());
         $this->assertEquals('Carmelo Santana', $plugin->getPluginAuthor());
         // Core's PluginLoader reads getCompatibleVersion(); any other name is never called.
         $this->assertSame('>=1.2.47', $plugin->getCompatibleVersion());
@@ -68,7 +68,7 @@ class PluginTest extends Base
         $json = json_decode(file_get_contents(__DIR__ . '/../plugin.json'), true);
         $this->assertIsArray($json);
         $this->assertEquals('Kensho', $json['name']);
-        $this->assertEquals('1.2.0', $json['version']);
+        $this->assertEquals('1.3.0', $json['version']);
         $this->assertArrayNotHasKey('requires', $json);
         // recommends is an array of {plugin, min_version, reason} dep objects —
         // the shape ModMenu's DependencyResolver/PluginManager::normalizeDeps expects.
