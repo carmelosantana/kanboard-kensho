@@ -124,30 +124,46 @@
                 activeSelect = box.querySelector('select');
             }
         });
-        modal.hidden = false;
-
         var confirmBtn = modal.querySelector('[data-kensho-privacy-confirm]');
         var cancelBtn = modal.querySelector('[data-kensho-privacy-cancel]');
-        if (!confirmBtn || !cancelBtn) {
-            modal.hidden = true;
+        if (!confirmBtn || !cancelBtn || typeof modal.showModal !== 'function') {
             return;
         }
 
+        // Escape and a click on the backdrop cancel, the same as the Cancel button.
+        // Kanboard's own Escape shortcut cancels the key's default, so the dialog closes itself.
         function cleanup() {
-            modal.hidden = true;
             confirmBtn.removeEventListener('click', ok);
-            cancelBtn.removeEventListener('click', no);
+            cancelBtn.removeEventListener('click', cleanup);
+            modal.removeEventListener('close', cleanup);
+            modal.removeEventListener('click', backdrop);
+            modal.removeEventListener('keydown', escape);
+            if (modal.open) {
+                modal.close();
+            }
         }
         function ok() {
             var provider = activeSelect ? activeSelect.value : '';
             cleanup();
             onConfirm(provider);
         }
-        function no() {
-            cleanup();
+        function backdrop(event) {
+            if (event.target === modal) {
+                cleanup();
+            }
+        }
+        function escape(event) {
+            if (event.key === 'Escape') {
+                event.preventDefault();
+                cleanup();
+            }
         }
         confirmBtn.addEventListener('click', ok);
-        cancelBtn.addEventListener('click', no);
+        cancelBtn.addEventListener('click', cleanup);
+        modal.addEventListener('keydown', escape);
+        modal.addEventListener('close', cleanup);
+        modal.addEventListener('click', backdrop);
+        modal.showModal();
     }
 
     // ── Area-card editor (manual by default; AI appends editable cards) ─────

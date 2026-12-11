@@ -1,6 +1,6 @@
 <p class="kensho-lead"><?= t('Here is where your effort actually went. Group these into life areas that mean something to you — rename, merge, or ignore any of them. They are yours; nothing here judges how you spend your time.') ?></p>
 
-<form method="post" action="<?= $this->url->href('KenshoController', 'analyze', ['plugin' => 'Kensho']) ?>" class="kbx-toolbar">
+<form method="post" action="<?= $this->url->href('KenshoController', 'analyze', ['plugin' => 'Kensho']) ?>" class="kensho-controls">
     <?= $this->form->csrf() ?>
     <label><?= t('Window') ?>
         <?= $this->form->select('window_days', [30 => t('30 days'), 90 => t('90 days'), 180 => t('180 days'), 365 => t('365 days')], $profile) ?>
@@ -10,12 +10,14 @@
         <input type="checkbox" name="show_score" value="1" <?= $profile['settings']['show_score'] ? 'checked' : '' ?>>
         <?= t('Show the optional alignment score') ?>
     </label>
-    <button type="submit" class="kbx-btn"><?= t('Recompute') ?></button>
+    <button type="submit" class="btn"><?= t('Recompute') ?></button>
 </form>
 
 <?php if ($ai_ready): ?>
-    <button type="button" class="kbx-btn kbx-btn--primary" data-kensho-action="propose"><?= t('Propose areas with AI') ?></button>
-    <span class="kensho-hint"><?= t('AI suggests groupings from your aggregated numbers only; you edit and confirm before anything is saved.') ?></span>
+    <div class="kensho-controls">
+        <button type="button" class="btn" data-kensho-action="propose"><?= t('Propose areas with AI') ?></button>
+        <span class="kensho-hint"><?= t('AI suggests groupings from your aggregated numbers only; you edit and confirm before anything is saved.') ?></span>
+    </div>
 <?php endif ?>
 
 <table class="table-striped kensho-dims">
@@ -66,7 +68,7 @@
                 <?php endforeach ?>
             </fieldset>
             <p class="kensho-hint" data-area-card-rationale></p>
-            <button type="button" class="kbx-btn" data-kensho-action="remove-area-card"><?= t('Remove this area') ?></button>
+            <button type="button" class="btn" data-kensho-action="remove-area-card"><?= t('Remove this area') ?></button>
         </fieldset>
     </template>
 
@@ -94,12 +96,14 @@
                         </label>
                     <?php endforeach ?>
                 </fieldset>
-                <button type="button" class="kbx-btn" data-kensho-action="remove-area-card"><?= t('Remove this area') ?></button>
+                <button type="button" class="btn" data-kensho-action="remove-area-card"><?= t('Remove this area') ?></button>
             </fieldset>
         <?php endforeach ?>
     </div>
 
-    <button type="button" class="kbx-btn" data-kensho-action="add-area-card"><?= t('Add area') ?></button>
 </div>
 
-<button type="button" class="kbx-btn kbx-btn--primary" data-kensho-action="save-areas"><?= t('Save areas') ?></button>
+<div class="kensho-controls">
+    <button type="button" class="btn btn-blue" data-kensho-action="save-areas"><?= t('Save areas') ?></button>
+    <button type="button" class="btn" data-kensho-action="add-area-card"><?= t('Add area') ?></button>
+</div>

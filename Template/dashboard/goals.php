@@ -14,7 +14,7 @@
             <textarea data-area-goals rows="3"><?= $this->text->e(implode("\n", $a['goals'])) ?></textarea>
         </label>
         <?php if ($ai_ready): ?>
-            <button type="button" class="kbx-btn" data-kensho-action="clarify" data-area-label="<?= $this->text->e($a['label']) ?>"><?= t('Clarify with AI') ?></button>
+            <button type="button" class="btn" data-kensho-action="clarify" data-area-label="<?= $this->text->e($a['label']) ?>"><?= t('Clarify with AI') ?></button>
             <p class="kensho-hint" data-area-question></p>
         <?php endif ?>
     </fieldset>
@@ -24,4 +24,4 @@
     <p><?= t('Create some areas first on the "Areas & themes" tab.') ?></p>
 <?php endif ?>
 
-<button type="button" class="kbx-btn kbx-btn--primary" data-kensho-action="save-goals" <?= empty($profile['areas']) ? 'disabled' : '' ?>><?= t('Save goals') ?></button>
+<button type="button" class="btn btn-blue" data-kensho-action="save-goals" <?= empty($profile['areas']) ? 'disabled' : '' ?>><?= t('Save goals') ?></button>
