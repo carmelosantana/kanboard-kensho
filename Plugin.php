@@ -35,6 +35,14 @@ class Plugin extends Base
 
         // ── Entry-point link in the header user dropdown ──
         $this->template->hook->attach('template:header:dropdown', 'Kensho:header_dropdown');
+        // Harbor's launcher and command palette list the page from this entry.
+        $this->hook->on('kit:apps', static fn (): array => [[
+            'id' => 'kensho.page',
+            'label' => t('Kensho'),
+            'icon' => 'compass',
+            'route' => ['KenshoController', 'show', 'plugin' => 'Kensho'],
+            'keywords' => ['goals', 'life areas', 'reflection', 'alignment', 'focus'],
+        ]]);
 
         // Static asset paths bypass authentication, so a fetch after session expiry
         // cannot overwrite the user's redirectAfterLogin destination.
@@ -68,7 +76,7 @@ class Plugin extends Base
 
     public function getPluginVersion()
     {
-        return '1.3.0';
+        return '1.4.0';
     }
 
     public function getPluginHomepage()

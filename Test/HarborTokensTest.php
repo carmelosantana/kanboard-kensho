@@ -9,7 +9,7 @@ use Symfony\Contracts\EventDispatcher\Event;
 
 class HarborTokensTest extends Base
 {
-    private const KIT_TOKENS = ['border', 'muted', 'muted-foreground', 'radius', 'radius-sm', 'warning'];
+    private const KIT_TOKENS = ['background', 'border', 'card', 'foreground', 'muted', 'muted-foreground', 'primary', 'radius-sm', 'shadow-lg', 'warning'];
 
     public function testOwnCssHexOnlyAsTokenFallbacks(): void
     {

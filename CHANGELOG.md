@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.0 — 2026-12-11
+
+- List Kensho in Harbor's app launcher.
+- Segmented tabs and standard buttons on the dashboard.
+- Fix: the "Before sending to AI" dialog had no background. It is now a native dialog with its own surface and backdrop; Escape and a click outside cancel.
+
 ## 1.3.0 — 2026-11-30
 
 - Kensho uses Harbor theme tokens with CSS fallbacks and recommends Harbor 2.3.0.

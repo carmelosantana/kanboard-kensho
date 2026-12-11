@@ -40,7 +40,7 @@
 <?php endif ?>
 
 <?php if ($ai_ready): ?>
-    <button type="button" class="kbx-btn kbx-btn--primary" data-kensho-action="reflect"><?= t('Reflect with AI') ?></button>
+    <button type="button" class="btn btn-blue" data-kensho-action="reflect"><?= t('Reflect with AI') ?></button>
 <?php endif ?>
 
 <form method="post" action="<?= $this->url->href('KenshoController', 'reflection', ['plugin' => 'Kensho']) ?>" data-kensho-reflection-form>
@@ -52,7 +52,7 @@
     <label><?= t('Your reflection (edit freely before saving)') ?>
         <textarea name="narrative" rows="6" data-kensho-narrative></textarea>
     </label>
-    <button type="submit" class="kbx-btn"><?= t('Save reflection') ?></button>
+    <button type="submit" class="btn"><?= t('Save reflection') ?></button>
 </form>
 
 <?php if (! empty($profile['reflections'])): ?>

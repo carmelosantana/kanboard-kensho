@@ -13,10 +13,10 @@
 
     <p class="kensho-lead"><?= t('This page is private to you. Lapses and quiet weeks are normal, not failure — this is a mirror, not a verdict, and not a measurement of your worth.') ?></p>
 
-    <div class="kbx-toolbar kensho-tabs" role="tablist">
-        <button type="button" class="kbx-btn" data-kensho-tab="areas" role="tab" aria-selected="true"><?= t('Areas & themes') ?></button>
-        <button type="button" class="kbx-btn" data-kensho-tab="goals" role="tab" aria-selected="false"><?= t('Goals & desired identity') ?></button>
-        <button type="button" class="kbx-btn" data-kensho-tab="reflection" role="tab" aria-selected="false"><?= t('Alignment reflection') ?></button>
+    <div class="kensho-tabs" role="tablist">
+        <button type="button" data-kensho-tab="areas" role="tab" aria-selected="true"><?= t('Areas & themes') ?></button>
+        <button type="button" data-kensho-tab="goals" role="tab" aria-selected="false"><?= t('Goals & desired identity') ?></button>
+        <button type="button" data-kensho-tab="reflection" role="tab" aria-selected="false"><?= t('Alignment reflection') ?></button>
     </div>
 
     <section data-kensho-panel="areas">
