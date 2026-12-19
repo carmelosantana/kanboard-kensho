@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.4.1 — 2026-12-19
 
 - Replaying an upgrade now keeps profile changes made after the original import.
 
