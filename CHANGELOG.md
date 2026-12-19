@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Replaying an upgrade now keeps profile changes made after the original import.
+
 ## 1.4.0 — 2026-12-11
 
 - List Kensho in Harbor's app launcher.

@@ -20,8 +20,9 @@ const VERSION = 1;
  */
 function version_1(PDO $pdo)
 {
+    $copyProfiles = !has_table($pdo, 'kensho_profiles');
     $pdo->exec("
-        CREATE TABLE kensho_profiles (
+        CREATE TABLE IF NOT EXISTS kensho_profiles (
             user_id INTEGER NOT NULL,
             profile TEXT NOT NULL,
             PRIMARY KEY(user_id),
@@ -29,7 +30,9 @@ function version_1(PDO $pdo)
         )
     ");
 
-    migrate_from_metadata($pdo);
+    if ($copyProfiles) {
+        migrate_from_metadata($pdo);
+    }
 }
 
 /**
@@ -54,4 +57,13 @@ function migrate_from_metadata(PDO $pdo)
         }
         $insert->execute([(int) $row['user_id'], (string) $row['value']]);
     }
+}
+
+// Only populate a newly created table. Replaying the import could undo later edits.
+function has_table(PDO $pdo, string $table): bool
+{
+    $st = $pdo->prepare("SELECT 1 FROM information_schema.tables WHERE table_schema = current_schema() AND table_name = ?");
+    $st->execute([$table]);
+
+    return $st->fetchColumn() !== false;
 }
